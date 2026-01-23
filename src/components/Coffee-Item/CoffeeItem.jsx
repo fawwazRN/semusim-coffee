@@ -20,7 +20,7 @@ function CoffeeItem({ coffee }) {
           ))}
         </div>
         <h1 className="font-bold text-4xl">{coffee.name}</h1>
-        <h1 className="right-5 bottom-5 absolute font-bold text-4xl">
+        <h1 className="bottom-5 left-5 absolute font-bold text-4xl">
           {coffee.price}K
         </h1>
       </div>
