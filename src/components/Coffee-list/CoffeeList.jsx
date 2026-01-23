@@ -7,8 +7,13 @@ function CoffeeList() {
   const [search, setSearch] = useState(CoffeeJS);
   const [coffees] = useState(CoffeeJS);
   const handleSearch = (e) => {
+    const keyword = e.target.value.toLowerCase();
     let mencari = coffees.filter((item) => {
-      return item.name.toLowerCase().includes(e.target.value);
+      return (
+        item.name.toLowerCase().includes(keyword) ||
+        item.price.toString().includes(keyword) ||
+        item.deskriptions.some((d) => d.toLowerCase().includes(keyword))
+      );
     });
     setSearch(mencari);
   };
@@ -23,7 +28,9 @@ function CoffeeList() {
       />
       <div className="">
         {search.length === 0 ? (
-          <div>data tidak ditemukan</div>
+          <div className="mt-10 w-full font-bold text-3xl text-center">
+            data tidak ditemukan
+          </div>
         ) : (
           <div className="flex flex-wrap justify-center gap-7.5 mx-auto my-25 font-poppins">
             {search.map((item) => (
